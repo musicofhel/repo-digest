@@ -1,0 +1,10 @@
+name: basic-day
+input: |
+  REPO: modelcontextprotocol/servers
+expected: |
+  A digest-*.md file with an executive summary plus Critical/Notable/Minor sections.
+graders:
+  - name: structure
+    type: contains-sections
+    value: [Critical, Notable, Minor]
+tags: [smoke]

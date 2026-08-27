@@ -1,0 +1,21 @@
+# Optional scheduled self-run: requires pbrun on the runner image and
+# ANTHROPIC_API_KEY (+ GITHUB_TOKEN) configured as Actions secrets.
+# Install pattern comes from the template repo generator — see
+# https://github.com/musicofhel/repo-digest/generate for a fresh copy.
+name: run-workflow
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch: {}
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx --yes @promptbench/runner@latest eval --publish-summary
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

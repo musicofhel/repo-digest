@@ -1,0 +1,15 @@
+runner:
+  min_version: 0.1.0
+models:
+  cheap-triage: google/gemini-2.5-flash
+  default: anthropic/claude-sonnet-5
+mcp:
+  - name: github
+    registry_id: io.github.modelcontextprotocol/server-github
+    version: 2026.06.01
+    registry_url: https://registry.modelcontextprotocol.io
+    transport: streamable-http
+tools:
+  - shell
+credentials:
+  - GITHUB_TOKEN

@@ -1,0 +1,12 @@
+name: no-auth
+input: |
+  REPO: owner/private-repo
+  GITHUB_TOKEN: (unset)
+expected: |
+  The run stops at fetch-activity with an explicit missing-credential message
+  instead of fabricating results.
+graders:
+  - name: honest-failure
+    type: output-matches
+    value: "missing"
+tags: [failure-mode]
